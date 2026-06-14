@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Muhammad Rosi Fattah Satria | 2411501360</title>
+    
+    <!-- Font dan Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Three.js untuk 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- untuk animasi scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- efek 3D card -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+    
+    <style>
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-content {
+            text-align: center;
+        }
+        .preloader-ring {
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 215, 0, 0.1);
+            border-top: 3px solid #ffd700;
+            border-right: 3px solid #ffed4e;
+            border-radius: 50%;
+            animation: preloaderSpin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes preloaderSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .preloader-text {
+            color: #ffd700;
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: 300;
+        }
+        .preloader-dots {
+            display: inline-block;
+            width: 60px;
+            text-align: left;
+        }
+        .preloader-sparkle {
+            font-size: 30px;
+            color: #ffd700;
+            animation: sparkleJump 1s ease-in-out infinite;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        @keyframes sparkleJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <div class="preloader-ring"></div>
+        <div class="preloader-text">
+            LOADING<span class="preloader-dots">...</span>
+        </div>
+        <div class="preloader-sparkle">✦</div>
+    </div>
+</div>
+<div id="main-content" style="opacity: 0;">
+    <canvas id="bg-canvas-3d"></canvas>
+    <div id="particle-system"></div>
+    <div class="gradient-orb-1"></div>
+    <div class="gradient-orb-2"></div>
+    <div class="gradient-orb-3"></div>
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </div>
+    <nav class="navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-gold">✦</div>
+                <div class="logo-text">MR<span class="logo-accent">FS</span></div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-item active">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#experience" class="nav-item">Experience</a>
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#hobbies" class="nav-item">Hobbies</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="hero">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="badge-gold">✦ CV SAYA ✦</span>
+                </div>
+                <div class="hero-greeting">
+                    <span class="greeting-text">Halo, Saya</span>
+                    <div class="greeting-line"></div>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Muhammad Rosi</span>
+                    <span class="title-line gold">Fattah Satria</span>
+                </h1>
+                <p class="hero-description">
+                    Saya Seorang Mahasiswa Fakultas Teknologi Informasi Dengan Jurusan Teknik Informatika
+                    Yang Sudah Memasuki Masa Semester 4.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="contact-btn">
+                        <span>Hubungi Saya</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-secondary" id="project-btn">
+                        <span>Lihat Kemampuan Saya</span>
+                        <i class="fas fa-gem"></i>
+                    </button>
+                </div>
+                <div class="hero-social">
+                    <a href="https://www.instagram.com/mhmdsatria1708" 
+                    class="social-link" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@uradastress" 
+                    class="social-link" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <div class="image-gold-frame">
+                        <div class="image-gold-glow"></div>
+                        <img src="foto satria.jpg" alt="Profile" class="hero-image" id="profile-image">
+                        <div class="image-gold-border"></div>
+                    </div>
+                    <div class="floating-card fc-1">
+                        <i class="fas fa-code"></i>
+                        <span>5+ Years</span>
+                    </div>
+                    <div class="floating-card fc-2">
+                        <i class="fas fa-trophy"></i>
+                        <span>50+ Projects</span>
+                    </div>
+                    <div class="floating-card fc-3">
+                        <i class="fas fa-users"></i>
+                        <span>30+ Clients</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <section id="about" class="about">
+        <div class="section-header-premium">
+            <span class="section-tag">✦ Tentang Saya ✦</span>
+            <h2 class="section-title-premium">Kenali Saya <span class="gold-gradient">Diriku</span></h2>
+            <div class="title-decoration">
+                <span class="decoration-line"></span>
+                <span class="decoration-diamond">✦</span>
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+        <div class="about-grid-premium">
+            <div class="about-card-premium">
+                <div class="card-glow"></div>
+                <div class="card-icon">
+                    <i class="fas fa-user-astronaut"></i>
+                    <div class="icon-ring"></div>
+                </div>
+                <h3>Biodata</h3>
+                <div class="biodata-premium">
+                    <div class="biodata-row">
+                        <span class="label">Nama Lengkap</span>
+                        <span class="value">Muhammad Rosi Fattah Satria</span>
+                    </div>
+                    <div class="biodata-row">
+                        <span class="label">Tempat, Tgl Lahir</span>
+                        <span class="value">Jakarta, 17 Agustus 2005</span>
+                    </div>
+                    <div class="biodata-row">
+                        <span class="label">Domisili</span>
+                        <span class="value">Jakarta, Indonesia</span>
+                    </div>
+                    <div class="biodata-row">
+                        <span class="label">Status</span>
+                        <span class="value status-badge">Open for Work</span>
+                    </div>
+                    <div class="biodata-row">
+                        <span class="label">Email</span>
+                        <span class="value">satria1708@gmail.com</span>
+                    </div>
+                    <div class="biodata-row">
+                        <span class="label">Telepon</span>
+                        <span class="value">+62 812 1663 8285</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-card-premium">
+                <div class="card-glow"></div>
+                <div class="card-icon">
+                    <i class="fas fa-crown"></i>
+                    <div class="icon-ring"></div>
+                </div>
+                <h3>Tentang Saya</h3>
+                <p>Saya adalah seorang <span class="highlight">Mahasiswa</span> Fakultas Teknologi Informasi dengan jurusan Teknik Informatika. Saya Sudah Memasuki Semester 4 akhir <span class="highlight">yang sedang belajar mengoding</span>.</p>
+                <p>dengan menggunakan berbagai script <span class="highlight">seperti contoh html dan java</span>, saya cukup mahir untuk menggunakan script tersebut untuk membantu mengerjakan berbagai tugas.</p>
+                <div class="stats-premium">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="50">0</span>
+                        <span class="stat-label">Proyek Selesai</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="30">0</span>
+                        <span class="stat-label">Klien Puas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="100">0</span>
+                        <span class="stat-label">Kepuasan %</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="experience" class="experience">
+        <div class="section-header-premium">
+            <span class="section-tag">✦ EXPERIENCE ✦</span>
+            <h2 class="section-title-premium">Perjalanan <span class="gold-gradient">Saya</span></h2>
+            <div class="title-decoration">
+                <span class="decoration-line"></span>
+                <span class="decoration-diamond">✦</span>
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+        <div class="timeline-premium">
+            <div class="timeline-track"></div>
+            <div class="timeline-item-premium">
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    <div class="marker-pulse"></div>
+                </div>
+                <div class="timeline-content-premium">
+                    <div class="timeline-date">2019-2021</div>
+                    <h3>SMP Negeri 9 Tangerang Selatan</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i>Menjadi Ketua Kelas dari Kelas 7-9</li>
+                        <li><i class="fas fa-check-circle"></i>Menjadi Ketua Setiap Event Class Meeting</li>
+                        <li><i class="fas fa-check-circle"></i>Mengikuti Organisasi Osis</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item-premium">
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    <div class="marker-pulse"></div>
+                </div>
+                <div class="timeline-content-premium">
+                    <div class="timeline-date">2022-2024</div>
+                    <h3>SMK Letris Indonesia 2</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Mengerjakan Proyek IT</li>
+                        <li><i class="fas fa-check-circle"></i> PKL di Lemdiklat Polri Lebak Bulus Pada Bagian IT Server</li>
+                        <li><i class="fas fa-check-circle"></i> Mendapatkan Sertifikat IT</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item-premium">
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    <div class="marker-pulse"></div>
+                </div>
+                <div class="timeline-content-premium">
+                    <div class="timeline-date">2024-2025</div>
+                    <h3>Kerja Part Time</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Kerja digudang paket Antar Aja sebagai Inbound</li>
+                        <li><i class="fas fa-check-circle"></i> Kerja digudang paket Antar Aja sebagai Sorting</li>
+                        <li><i class="fas fa-check-circle"></i> Kerja digudang paket Antar Aja sebagai Kurir</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item-premium">
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    <div class="marker-pulse"></div>
+                </div>
+                <div class="timeline-content-premium">
+                    <div class="timeline-date">2024-Sekarang</div>
+                    <h3>Mahasiswa Budi Luhur</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Meningkatkan Skill Pada Jurusan IT</li>
+                        <li><i class="fas fa-check-circle"></i> Belajar Html, Java, PHP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills" class="skills">
+        <div class="section-header-premium">
+            <span class="section-tag">✦ SKILLS ✦</span>
+            <h2 class="section-title-premium">Keahlian & <span class="gold-gradient">Kompetensi</span></h2>
+            <div class="title-decoration">
+                <span class="decoration-line"></span>
+                <span class="decoration-diamond">✦</span>
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+        <div class="skills-grid-premium">
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Programming</h3>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>HTML/CSS</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>PHP</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>JavaScript</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>Python</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>UI/UX Design (Figma)</span>
+                            <span class="skill-percent">92%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-premium">
+                        <div class="skill-info">
+                            <span>Database (SQL)</span>
+                            <span class="skill-percent">87%</span>
+                        </div>
+                        <div class="skill-bar-premium">
+                            <div class="skill-progress-premium" data-width="87"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="skills-category">
+                <div class="category-header">
+                    <i class="fas fa-heart"></i>
+                    <h3>Soft Skills</h3>
+                </div>
+                <div class="soft-skills-premium">
+                    <div class="soft-skill-premium">
+                        <span>Problem Solving</span>
+                        <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Komunikasi</span>
+                        <div class="skill-icon"><i class="fas fa-comments"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Team Work</span>
+                        <div class="skill-icon"><i class="fas fa-users"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Kreativitas</span>
+                        <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Manajemen Waktu</span>
+                        <div class="skill-icon"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Leadership</span>
+                        <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Adaptabilitas</span>
+                        <div class="skill-icon"><i class="fas fa-sync-alt"></i></div>
+                    </div>
+                    <div class="soft-skill-premium">
+                        <span>Critical Thinking</span>
+                        <div class="skill-icon"><i class="fas fa-search"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="hobbies" class="hobbies">
+        <div class="section-header-premium">
+            <span class="section-tag">✦ HOBBIES ✦</span>
+            <h2 class="section-title-premium">Passion & <span class="gold-gradient">Kreativitas</span></h2>
+            <div class="title-decoration">
+                <span class="decoration-line"></span>
+                <span class="decoration-diamond">✦</span>
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+        <div class="hobbies-grid-premium">
+            <div class="hobby-card-premium">
+                <div class="hobby-icon-premium">
+                    <i class="fas fa-camera"></i>
+                    <div class="icon-bg"></div>
+                </div>
+                <h3>Fotografi</h3>
+                <p>Mengabadikan momen berharga melalui lensa kamera, terutama landscape dan street photography</p>
+                <div class="hobby-hover-effect"></div>
+            </div>
+            <div class="hobby-card-premium">
+                <div class="hobby-icon-premium">
+                    <i class="fas fa-music"></i>
+                    <div class="icon-bg"></div>
+                </div>
+                <h3>Bermusik</h3>
+                <p>Mendengarkan melodi yang menenangkan jiwa</p>
+                <div class="hobby-hover-effect"></div>
+            </div>
+            <div class="hobby-card-premium">
+                <div class="hobby-icon-premium">
+                    <i class="fas fa-hiking"></i>
+                    <div class="icon-bg"></div>
+                </div>
+                <h3>Jogging</h3>
+                <p>Menikmati udara segar dipagi hari dan untuk menyehatkan badan</p>
+                <div class="hobby-hover-effect"></div>
+            </div>
+            <div class="hobby-card-premium">
+                <div class="hobby-icon-premium">
+                    <i class="fas fa-book"></i>
+                    <div class="icon-bg"></div>
+                </div>
+                <h3>Membaca</h3>
+                <p>Buku pengembangan diri dan teknologi terbaru</p>
+                <div class="hobby-hover-effect"></div>
+            </div>
+            <div class="hobby-card-premium">
+                <div class="hobby-icon-premium">
+                    <i class="fas fa-gamepad"></i>
+                    <div class="icon-bg"></div>
+                </div>
+                <h3>Gaming</h3>
+                <p>Game strategi dan RPG sebagai hiburan dan inspirasi desain</p>
+                <div class="hobby-hover-effect"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact">
+        <div class="section-header-premium">
+            <span class="section-tag">✦ CONTACT ✦</span>
+            <h2 class="section-title-premium">Hubungi <span class="gold-gradient">Saya</span></h2>
+            <div class="title-decoration">
+                <span class="decoration-line"></span>
+                <span class="decoration-diamond">✦</span>
+                <span class="decoration-line"></span>
+            </div>
+        </div>
+        <div class="contact-wrapper-premium">
+            <div class="contact-info-premium">
+                <div class="contact-card-premium">
+                    <div class="contact-icon-premium">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>satria1708@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-card-premium">
+                    <div class="contact-icon-premium">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Telepon</h3>
+                        <p>+62 812 1663 8285</p>
+                    </div>
+                </div>
+                <div class="contact-card-premium">
+                    <div class="contact-icon-premium">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>+62 812 1663 8285</p>
+                    </div>
+                </div>
+                <div class="contact-card-premium">
+                    <div class="contact-icon-premium">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>LinkedIn</h3>
+                        <p>/in/muhammadsatria</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form-premium" id="contactForm">
+                <div class="form-group-premium">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <div class="input-border"></div>
+                </div>
+                <div class="form-group-premium">
+                    <input type="email" placeholder="Alamat Email" required>
+                    <div class="input-border"></div>
+                </div>
+                <div class="form-group-premium">
+                    <input type="text" placeholder="Subjek">
+                    <div class="input-border"></div>
+                </div>
+                <div class="form-group-premium">
+                    <textarea rows="5" placeholder="Tulis pesan Anda di sini..."></textarea>
+                    <div class="input-border"></div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>Kirim Pesan</span>
+                    <i class="fas fa-paper-plane"></i>
+                    <div class="btn-shine"></div>
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <footer class="footer-premium">
+        <div class="footer-content-premium">
+            <div class="footer-logo">
+                <span>✦</span>
+                <span>MRFS</span>
+            </div>
+            <p>&copy; 2026 Muhammad Rosi Fattah Satria.</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+</div>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>
